@@ -13,7 +13,9 @@ Adopt the parts that improve a project's shared understanding. The framework doe
 
 ## Adaptation
 
-The package provides starter documents and collection templates. Adapt them to the project's existing structure and conventions; projects may rename directories or omit documents that do not help. When templates are copied, renamed, or relocated, update relative links to match actual file locations. Preserve stable identifiers and make authoritative documents easy to find from the index.
+The package manifest declares selected sources and generic adopter destinations. It is an inventory, not a package generator; package creation and extraction are not currently automated. The package is designed for an existing project root without a wrapper directory. Review destination collisions and resolve them explicitly. Preserve existing root `README.md` and `AGENTS.md`; merge relevant content from the temporary integration helpers and then remove the helpers.
+
+Adapt starter documents and collection templates to the project's existing structure and conventions; projects may rename directories or omit documents that do not help. When templates are copied, renamed, or relocated, update relative links to match actual file locations. Preserve stable identifiers and make authoritative documents easy to find from the index. The manifest uses generic adopter destination names; framework-specific installed copies in this repository are not adopter destinations.
 
 ## Review adoption
 
