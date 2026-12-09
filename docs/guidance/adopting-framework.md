@@ -11,9 +11,11 @@ Adopt the parts that improve a project's shared understanding. The framework doe
 5. Add project-specific contributor or AI instructions, including setup and verification guidance where applicable.
 6. Review links and ownership. Note the framework version or adopted convention baseline if it will help future maintainers.
 
-## Adaptation
+## Package and adaptation
 
-The package manifest declares selected sources and generic adopter destinations. It is an inventory, not a package generator; package creation and extraction are not currently automated. The package is designed for an existing project root without a wrapper directory. Review destination collisions and resolve them explicitly. Preserve existing root `README.md` and `AGENTS.md`; merge relevant content from the temporary integration helpers and then remove the helpers.
+The distributed ZIP is for adopting the framework in an existing project. It contains selected files at their declared project-root destinations; it does not include the package-building script or its PyYAML dependency. Package creation and validation are framework maintenance tasks performed in the framework source repository. Adopters use the ZIP contents and the guidance here; they do not need the maintainer build commands or dependencies.
+
+The package is designed for an existing project root without a wrapper directory. Before extraction, inspect all package destinations and resolve collisions explicitly. Ordinary ZIP extraction can overwrite files, so do not extract over conflicting content. Preserve existing root `README.md` and `AGENTS.md`; manually merge relevant content from the temporary integration helpers, then remove the helpers when integration is complete.
 
 Adapt starter documents and collection templates to the project's existing structure and conventions; projects may rename directories or omit documents that do not help. When templates are copied, renamed, or relocated, update relative links to match actual file locations. Preserve stable identifiers and make authoritative documents easy to find from the index. The manifest uses generic adopter destination names; framework-specific installed copies in this repository are not adopter destinations.
 

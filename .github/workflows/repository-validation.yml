@@ -12,82 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate package manifest sources and destinations
-        run: |
-          ruby -e '
-            require "yaml"
-            manifest = YAML.load_file("package-manifest.yaml")
-            entries = manifest.fetch("entries")
-            failures = []
-            package = manifest.fetch("package")
-            failures << "inclusion policy must use explicit entries" unless package.fetch("inclusion_policy") == "explicit-entry-allowlist"
-            failures << "exclusion paths must refer to the repository" unless package.fetch("exclusion_path_scope") == "repository-relative"
-            failures << "exclusions must be safeguards and never cancel explicit entries" unless package.fetch("exclusion_policy") == "safeguards-only; prevent implicit discovery; explicit entries always take precedence and are never canceled"
-            entries.each do |entry|
-              source = entry.fetch("source")
-              destination = entry.fetch("destination")
-              failures << "missing source: #{source}" unless File.file?(source)
-              failures << "invalid classification for #{source}" unless %w[required expected-optional working-area temporary-integration-helper].include?(entry.fetch("classification"))
-              failures << "invalid mode for #{source}" unless %w[copy starter-template].include?(entry.fetch("mode"))
-              failures << "destination must be adopter-root-relative: #{destination}" if destination.start_with?("/") || destination.match?(/\A[A-Za-z]:/) || destination.split("/").include?("..")
-            end
-            exclusions = manifest.fetch("exclusions")
-            exclusions.each do |exclusion|
-              path = exclusion.fetch("path")
-              reason = exclusion.fetch("reason")
-              unless path.is_a?(String) && !path.strip.empty?
-                failures << "exclusion path must be a nonempty string"
-                next
-              end
-              failures << "exclusion reason must be a nonempty string for #{path}" unless reason.is_a?(String) && !reason.strip.empty?
-              repository_path = path.tr("\\", "/")
-              failures << "exclusion path must be repository-relative: #{path}" if repository_path.start_with?("/") || repository_path.match?(/\A[A-Za-z]:/) || repository_path.split("/").include?("..")
-            end
-            exclusion_paths = exclusions.map { |exclusion| exclusion.fetch("path") }
-            duplicate_exclusions = exclusion_paths.tally.select { |_path, count| count > 1 }.keys
-            failures.concat(duplicate_exclusions.map { |path| "duplicate exclusion path: #{path}" })
-            # Entries are the allowlist. Validate every entry independently; exclusions describe
-            # repository paths and never filter explicit sources beneath templates/. No glob matching
-            # is needed to establish that precedence rule.
-            destinations = entries.map { |entry| entry.fetch("destination") }
-            duplicates = destinations.tally.select { |_path, count| count > 1 }.keys
-            failures.concat(duplicates.map { |path| "duplicate destination: #{path}" })
-            expected_destinations = %w[
-              docs/AGENTS.md
-              docs/README.md
-              docs/VERSION
-              docs/LICENSE
-              docs/index.md
-              docs/project-overview.md
-              docs/requirements.md
-              docs/guidance/documentation.md
-              docs/guidance/metadata.md
-              docs/guidance/naming-and-identifiers.md
-              docs/guidance/linking-and-traceability.md
-              docs/guidance/versioning.md
-              docs/guidance/lifecycle.md
-              docs/guidance/ai-assisted-development.md
-              docs/guidance/github-workflow.md
-              docs/guidance/documentation-lifecycle.md
-              docs/guidance/adopting-framework.md
-              docs/guidance/maintaining-documentation.md
-              docs/adrs/_adr-template.md
-              docs/change-requests/_change-request-template.md
-              docs/feature-specs/_feature-spec-template.md
-              docs/investigations/_investigation-template.md
-              docs/test-plans/_test-plan-template.md
-              docs/release-notes/_release-note-template.md
-              docs/retrospectives/_retrospective-template.md
-              docs/work/feature-requests.md
-              docs/work/bugs.md
-              docs/work/notes.md
-              README-INTEGRATION-REQUIRED.md
-              AGENTS-INTEGRATION-REQUIRED.md
-            ]
-            missing_destinations = expected_destinations - destinations
-            unexpected_destinations = destinations - expected_destinations
-            failures.concat(missing_destinations.map { |path| "missing required package destination: #{path}" })
-            failures.concat(unexpected_destinations.map { |path| "unexpected package destination: #{path}" })
-            abort failures.join("\n") unless failures.empty?
-            puts "Validated all #{expected_destinations.length} explicit package destinations."
-          '
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packaging dependency
+        run: python -m pip install -r requirements-packaging.txt
+      - name: Validate package manifest
+        run: python tools/package_framework.py validate
+      - name: Run packaging tests
+        run: python -m unittest discover -s tests -v
+      - name: Build and verify package
+        run: python tools/package_framework.py build
