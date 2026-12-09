@@ -1,17 +1,16 @@
 # Development Framework
 
-Development Framework is a reusable set of conventions, templates, and guidance for documenting software projects throughout their lifecycle. It is language-, architecture-, tooling-, and platform-neutral. Adopt only the documentation that helps a project; scale the practices to its size and risk.
+Development Framework is a reusable set of conventions, templates, and guidance for documenting software projects throughout their lifecycle. This repository is the framework project and also uses the framework in its own `docs/` directory. The framework is language-, architecture-, tooling-, and platform-neutral; adopters can choose the practices that fit their project.
 
-The current development version is **0.1.0** (see [`VERSION`](VERSION)). This is not a published release. No license has been selected; see the owner review notes below.
+The current development version is **0.1.0** (see [`VERSION`](VERSION)). This is not a published release. The repository uses MIT license text with an owner-resolved copyright placeholder.
 
 ## Start here
 
-- [Adopting the framework](guidance/adopting-framework.md) explains how to introduce it to a project.
-- [Documentation standard](standards/documentation.md) explains document structure and writing practices.
-- [Metadata standard](standards/metadata.md) defines the shared frontmatter vocabulary.
-- [Templates](templates/) provide starting structures for common project knowledge.
-- [Project starter](project-starter/) contains a small set of files to adapt for a new project.
-- [Lifecycle guidance](standards/lifecycle.md) describes documentation through initiation, delivery, operation, and improvement.
+- [Project documentation index](docs/index-framework.md) is the navigation entry point for the framework project's durable documentation.
+- [Framework guidance](docs/guidance/) includes the shared standards and practical guidance.
+- [Canonical source templates](templates/) provide the content used in the installed documentation and adopter package.
+- [Maintaining the framework](MAINTAINING.md) explains source templates, installed copies, and package preparation.
+- The `docs/work/` files are disposable project intake and scratch records, not formal indexed documentation.
 - [Changelog](CHANGELOG.md) records notable framework changes.
 
 ## Principles
@@ -20,8 +19,8 @@ Markdown is the default human-readable format, with YAML frontmatter for consist
 
 ## Using this repository
 
-This repository describes the framework itself. When applying it to another project, adapt the starter files, retain relevant conventions, and add project-specific instructions where needed. Framework guidance is advisory unless a project adopts it. GitHub-specific workflows are optional; see [GitHub workflow](guidance/github-workflow.md).
+The repository root contains framework maintenance resources; `docs/` demonstrates the installed framework in this project. GitHub collaboration guidance is in [docs/guidance/github-workflow.md](docs/guidance/github-workflow.md). The package is a curated set of files described by [package-manifest.yaml](package-manifest.yaml), not a copy of this repository.
 
-## Owner review
+## Current implementation
 
-Choose and add a license before distributing or reusing this repository. Review the initial metadata vocabulary and status terms before treating them as stable. This initial version intentionally has no automated validation, CI/CD, or project configuration requirement.
+The package manifest describes the intended adopter package, but package generation and schema validation are not implemented.
