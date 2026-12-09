@@ -24,6 +24,8 @@ Merge into main
 
 Prepare a packaging solution - Ruby?
 
+Automated readme and agents integration.
+
 Automated version updates on pulls/merges.
 
 General link validation
