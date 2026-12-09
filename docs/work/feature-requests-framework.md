@@ -22,6 +22,10 @@ Merge into main
 - Merge reorg into main through a pull request.
 - Tag the merged commit v0.2.0.
 
-Prepare a packaging solution
+Prepare a packaging solution - Ruby?
 
 Automated version updates on pulls/merges.
+
+General link validation
+
+Installed-copy synchronization

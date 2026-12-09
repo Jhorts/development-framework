@@ -43,9 +43,9 @@ The layers have different audiences and may contain different project context. T
 
 ## Package and adoption model
 
-The package is designed to extract into an existing project root, without a wrapper directory. Its explicit mappings avoid distributing the repository wholesale. Existing root `README.md` and `AGENTS.md` are preserved; temporary integration helpers provide mergeable content. Declared destination collisions require explicit resolution. See [ADR-0002](adrs/adr-0002-package-distribution.md) and [adopting the framework](guidance/adopting-framework.md).
+The package is designed to extract into an existing project root, without a wrapper directory. Its explicit mappings avoid distributing the repository wholesale. Existing root `README.md` and `AGENTS.md` are preserved; temporary integration helpers provide mergeable content. See [ADR-0002](adrs/adr-0002-package-distribution.md) and [adopting the framework](guidance/adopting-framework.md).
 
-The manifest is currently a declarative inventory, not a package generator. The repository workflow checks the manifest and expected package contents. Package creation/extraction and automated documentation synchronization are not implemented.
+The manifest is currently a declarative inventory, not a package generator. The repository workflow checks the manifest and expected package contents. Automated documentation synchronization are not implemented.
 
 ## Documentation, implementation, and AI assistance
 
@@ -53,4 +53,4 @@ Documentation states intended needs and validated project knowledge; implementat
 
 ## Maturity and limitations
 
-The repository is at development version [0.1.0](VERSION-FRAMEWORK), not a published release. The conventions, canonical sources, installed examples, declarative manifest, and manifest validation workflow exist. Formal schemas, package generation/extraction, installed-copy synchronization, and general link validation do not. Schema work is described as a future possibility in [`schemas/README.md`](../schemas/README.md). The framework does not require a specific issue tracker, programming language, platform, or methodology.
+The repository is at development version [0.1.0](VERSION-FRAMEWORK), not a published release. The conventions, canonical sources, installed examples, declarative manifest, and manifest validation workflow exist. Formal schemas, installed-copy synchronization, and general link validation do not. Schema work is described as a future possibility in [`schemas/README.md`](../schemas/README.md). The framework does not require a specific issue tracker, programming language, platform, or methodology.

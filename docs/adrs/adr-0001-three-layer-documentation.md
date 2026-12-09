@@ -17,7 +17,7 @@ The repository contains reusable material, documentation describing this framewo
 
 ## Decision
 
-Maintain three layers: generic canonical sources under root `templates/`; framework-installed documentation under `docs/`; and adopter package destinations declared by `package-manifest.yaml`. Distinguish framework-installed copies with `-framework` names and use generic adopter destination names. Keep the roles clear through naming and documentation rather than adding another nested hierarchy.
+Maintain three layers: generic canonical sources under root `templates/`; framework-installed documentation under `docs/`; and adopter package destinations declared by `package-manifest.yaml`. Distinguish framework-installed copies with `-framework` names and use generic adopter destination names. Keep the roles clear through naming and documentation rather than adding another nested hierarchy. /guidance contains the only copy of standards documents as the framework docs should reflect the current version.
 
 ## Consequences
 
@@ -25,4 +25,4 @@ Readers can distinguish reusable sources, framework-specific context, and adopte
 
 ## Alternatives considered
 
-No alternative directory architecture is recorded in the available project history. The documented naming convention distinguishes the layers without adding another hierarchy.
+The alternate option considered was dispersing templates next to the framework specific documents. This would have made separating updates of the templates and updates to the framework documents more difficult to discern.

@@ -67,11 +67,11 @@ Development Framework helps maintainers and contributors keep useful project kno
 
 Canonical, reusable sources are in root `templates/`. This repository's framework-specific installed documentation is under `docs/`; its copies are maintained separately. `package-manifest.yaml` is a declarative inventory mapping selected repository sources to adopter destinations. The repository validation workflow checks manifest parsing, policy fields, source presence, entry classifications and modes, destination paths and uniqueness, exclusions, and the expected destination set.
 
-There is no package generator or extractor, schema implementation, automated synchronization of installed copies, or general Markdown link checker. `schemas/README.md` describes possible future schema work. Adoption currently requires applying the declared package and resolving any collisions deliberately.
+There is no schema implementation, automated synchronization of installed copies, or general Markdown link checker. `schemas/README.md` describes possible future schema work. Adoption currently requires applying the declared package and resolving any collisions deliberately.
 
 ## Future possibilities
 
-Package creation or extraction, schema validation, and synchronization or link-checking automation may be considered later if they solve a demonstrated maintenance problem. They are not current capabilities or requirements for adopters.
+Schema validation, and synchronization or link-checking automation may be considered later if they solve a demonstrated maintenance problem. They are not current capabilities or requirements for adopters.
 
 ## Explicit non-goals
 
