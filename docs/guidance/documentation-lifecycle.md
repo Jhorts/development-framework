@@ -4,7 +4,7 @@ Documentation is useful when it stays findable and trustworthy. This guide gives
 
 ## Create
 
-Start from the project index (`index.md` for adopters; [index-framework.md](../index-framework.md) in this repository) and check whether an existing document is the right home. Choose the smallest suitable installed collection template. Give it the required [metadata](metadata.md), a focused title, and links to relevant context.
+Start from the project's documentation index and check whether an existing document is the right home. Choose the smallest suitable installed collection template. Give it the required [metadata](metadata.md), a focused title, and links to relevant context.
 
 ## Review and accept
 
