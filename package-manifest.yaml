@@ -1,0 +1,185 @@
+schema_version: 1
+package:
+  name: development-framework
+  archive_root: "."
+  wrapper_directory: false
+  collision_policy: stop-and-require-explicit-resolution
+  inclusion_policy: explicit-entry-allowlist
+  exclusion_path_scope: repository-relative
+  exclusion_policy: safeguards-only; prevent implicit discovery; explicit entries always take precedence and are never canceled
+
+entries:
+  - source: templates/required-documents/AGENTS.md
+    destination: docs/AGENTS.md
+    classification: required
+    mode: copy
+  - source: templates/required-documents/README.md
+    destination: docs/README.md
+    classification: required
+    mode: copy
+  - source: VERSION
+    destination: docs/VERSION
+    classification: required
+    mode: copy
+  - source: LICENSE
+    destination: docs/LICENSE
+    classification: required
+    mode: copy
+  - source: templates/required-documents/index.md
+    destination: docs/index.md
+    classification: required
+    mode: starter-template
+  - source: templates/required-documents/project-overview.md
+    destination: docs/project-overview.md
+    classification: required
+    mode: starter-template
+  - source: templates/required-documents/requirements.md
+    destination: docs/requirements.md
+    classification: required
+    mode: starter-template
+
+  - source: docs/guidance/documentation.md
+    destination: docs/guidance/documentation.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/metadata.md
+    destination: docs/guidance/metadata.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/naming-and-identifiers.md
+    destination: docs/guidance/naming-and-identifiers.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/linking-and-traceability.md
+    destination: docs/guidance/linking-and-traceability.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/versioning.md
+    destination: docs/guidance/versioning.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/lifecycle.md
+    destination: docs/guidance/lifecycle.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/ai-assisted-development.md
+    destination: docs/guidance/ai-assisted-development.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/github-workflow.md
+    destination: docs/guidance/github-workflow.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/documentation-lifecycle.md
+    destination: docs/guidance/documentation-lifecycle.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/adopting-framework.md
+    destination: docs/guidance/adopting-framework.md
+    classification: required
+    mode: copy
+  - source: docs/guidance/maintaining-documentation.md
+    destination: docs/guidance/maintaining-documentation.md
+    classification: required
+    mode: copy
+
+  - source: templates/collections/adr.md
+    destination: docs/adrs/_adr-template.md
+    classification: expected-optional
+    mode: starter-template
+  - source: templates/collections/change-request.md
+    destination: docs/change-requests/_change-request-template.md
+    classification: expected-optional
+    mode: starter-template
+  - source: templates/collections/feature-spec.md
+    destination: docs/feature-specs/_feature-spec-template.md
+    classification: expected-optional
+    mode: starter-template
+  - source: templates/collections/investigation.md
+    destination: docs/investigations/_investigation-template.md
+    classification: expected-optional
+    mode: starter-template
+  - source: templates/collections/test-plan.md
+    destination: docs/test-plans/_test-plan-template.md
+    classification: expected-optional
+    mode: starter-template
+  - source: templates/collections/release-note.md
+    destination: docs/release-notes/_release-note-template.md
+    classification: expected-optional
+    mode: starter-template
+  - source: templates/collections/retrospective.md
+    destination: docs/retrospectives/_retrospective-template.md
+    classification: expected-optional
+    mode: starter-template
+
+  - source: templates/work/feature-requests.md
+    destination: docs/work/feature-requests.md
+    classification: working-area
+    mode: starter-template
+  - source: templates/work/bugs.md
+    destination: docs/work/bugs.md
+    classification: working-area
+    mode: starter-template
+  - source: templates/work/notes.md
+    destination: docs/work/notes.md
+    classification: working-area
+    mode: starter-template
+
+  - source: templates/integration/README-INTEGRATION-REQUIRED.md
+    destination: README-INTEGRATION-REQUIRED.md
+    classification: temporary-integration-helper
+    mode: copy
+  - source: templates/integration/AGENTS-INTEGRATION-REQUIRED.md
+    destination: AGENTS-INTEGRATION-REQUIRED.md
+    classification: temporary-integration-helper
+    mode: copy
+
+exclusions:
+  - path: README.md
+    reason: Do not distribute the framework repository README; provide an adopter README merge snippet only.
+  - path: AGENTS.md
+    reason: Do not distribute the framework repository instructions; provide an adopter AGENTS merge snippet only.
+  - path: CHANGELOG.md
+    reason: Framework repository release history.
+  - path: MAINTAINING.md
+    reason: Framework source maintenance instructions.
+  - path: package-manifest.yaml
+    reason: Repository package inventory, not adopter content.
+  - path: templates/
+    reason: Canonical source templates; selected files are mapped explicitly.
+  - path: schemas/
+    reason: Framework-maintainer schema planning resources.
+  - path: .github/
+    reason: Repository automation.
+  - path: .git/
+    reason: Git metadata.
+  - path: dist/
+    reason: Build and distribution output.
+  - path: docs/index-framework.md
+    reason: Populated framework project index; package the generic source template.
+  - path: docs/AGENTS.md
+    reason: Framework-project documentation instructions; package the generic instructions source.
+  - path: docs/VERSION-FRAMEWORK
+    reason: Framework-installed version copy; package root VERSION as docs/VERSION.
+  - path: docs/LICENSE-FRAMEWORK
+    reason: Framework-installed license copy; package root LICENSE as docs/LICENSE.
+  - path: docs/project-overview-framework.md
+    reason: Populated framework project context; package the generic source template.
+  - path: docs/requirements-framework.md
+    reason: Populated framework project requirements; package the generic source template.
+  - path: docs/work/*-framework.md
+    reason: Framework project's working records; package clean starter sources instead.
+  - path: docs/adrs/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.
+  - path: docs/change-requests/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.
+  - path: docs/feature-specs/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.
+  - path: docs/investigations/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.
+  - path: docs/test-plans/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.
+  - path: docs/release-notes/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.
+  - path: docs/retrospectives/*-template-framework.md
+    reason: Installed framework-project template examples; package canonical sources under descriptive adopter filenames.

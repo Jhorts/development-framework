@@ -1,6 +1,6 @@
 # Future schema validation
 
-Automated validation is intentionally not implemented in this initial framework version. The human-readable rules in [Metadata](../standards/metadata.md) are the source convention; a future machine-readable schema should encode the same rules rather than create a competing definition.
+Formal validation schemas and automated validation are not currently implemented. The human-readable rules in [Metadata](../docs/guidance/metadata.md) are the source convention; future machine-readable schemas should encode those rules rather than create a competing definition.
 
 ## Planned relationship
 
