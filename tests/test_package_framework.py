@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import os
+import shutil
+import subprocess
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -117,6 +121,128 @@ class PackageFrameworkTests(unittest.TestCase):
         first_bytes = first.read_bytes()
         second = packaging.build(self.root, output_dir=self.root / "dist")
         self.assertEqual(first_bytes, second.read_bytes())
+
+    def test_archive_temporary_directory_uses_windows_mkdir_and_cleans_up(self) -> None:
+        output = self.root / "dist"
+        output.mkdir()
+        real_mkdir = packaging.os.mkdir
+
+        with mock.patch.object(packaging, "_WINDOWS", True), mock.patch.object(
+            packaging.os, "mkdir", wraps=real_mkdir
+        ) as mkdir:
+            with packaging._archive_temporary_directory(output) as temporary:
+                self.assertTrue(temporary.is_dir())
+                self.assertEqual(temporary.parent, output)
+                mkdir.assert_called_once_with(temporary)
+
+        self.assertFalse(temporary.exists())
+
+    def test_windows_platform_flag_matches_runtime(self) -> None:
+        self.assertEqual(packaging._WINDOWS, os.name == "nt")
+
+    def test_archive_temporary_directory_uses_temporary_directory_on_posix(self) -> None:
+        output = self.root / "dist"
+        output.mkdir()
+        real_temporary_directory = packaging.tempfile.TemporaryDirectory
+
+        with mock.patch.object(packaging, "_WINDOWS", False), mock.patch.object(
+            packaging.tempfile,
+            "TemporaryDirectory",
+            wraps=real_temporary_directory,
+        ) as temporary_directory:
+            with packaging._archive_temporary_directory(output) as temporary:
+                self.assertTrue(temporary.is_dir())
+                self.assertEqual(temporary.parent, output)
+
+        temporary_directory.assert_called_once_with(
+            prefix=packaging._ARCHIVE_TEMP_PREFIX,
+            suffix=packaging._ARCHIVE_TEMP_SUFFIX,
+            dir=output,
+        )
+        self.assertFalse(temporary.exists())
+
+    def test_windows_archive_temporary_directory_collision_preserves_existing_directory(self) -> None:
+        output = self.root / "dist"
+        output.mkdir()
+        collision = output / f"{packaging._ARCHIVE_TEMP_PREFIX}collision{packaging._ARCHIVE_TEMP_SUFFIX}"
+        collision.mkdir()
+        sentinel = collision / "keep.txt"
+        sentinel.write_text("preserve", encoding="utf-8")
+        fresh = output / f"{packaging._ARCHIVE_TEMP_PREFIX}fresh{packaging._ARCHIVE_TEMP_SUFFIX}"
+
+        with mock.patch.object(packaging, "_WINDOWS", True), mock.patch.object(
+            packaging.secrets, "token_hex", side_effect=("collision", "fresh")
+        ):
+            with packaging._archive_temporary_directory(output) as temporary:
+                self.assertEqual(temporary, fresh)
+                self.assertEqual(sentinel.read_text(encoding="utf-8"), "preserve")
+
+        self.assertTrue(collision.is_dir())
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "preserve")
+        self.assertFalse(fresh.exists())
+
+    def test_windows_archive_temporary_directory_cleans_up_after_exception(self) -> None:
+        output = self.root / "dist"
+        output.mkdir()
+        temporary = None
+
+        with mock.patch.object(packaging, "_WINDOWS", True):
+            with self.assertRaisesRegex(RuntimeError, "build failed"):
+                with packaging._archive_temporary_directory(output) as temporary:
+                    raise RuntimeError("build failed")
+
+        self.assertIsNotNone(temporary)
+        self.assertFalse(temporary.exists())
+
+    def test_build_failure_cleans_windows_archive_temporary_directory(self) -> None:
+        output = self.root / "dist"
+        with mock.patch.object(packaging, "_WINDOWS", True), mock.patch.object(
+            packaging, "verify_archive", side_effect=packaging.PackageError("verification failed")
+        ):
+            with self.assertRaisesRegex(packaging.PackageError, "verification failed"):
+                packaging.build(self.root, output_dir=output)
+
+        self.assertEqual(list(output.iterdir()), [])
+
+    @unittest.skipUnless(os.name == "nt", "NTFS ACL inheritance can only be checked on Windows")
+    def test_windows_archive_temporary_directory_inherits_parent_dacl(self) -> None:
+        icacls = shutil.which("icacls.exe") or shutil.which("icacls")
+        if icacls is None:
+            self.skipTest("icacls is unavailable for the native ACL check")
+
+        output = self.root / "acl-parent"
+        output.mkdir()
+
+        def inherited_aces(path: Path) -> list[tuple[str, str]]:
+            result = subprocess.run(
+                [icacls, str(path)], check=True, capture_output=True, text=True
+            )
+            entries = []
+            for line in result.stdout.splitlines():
+                if line.startswith(str(path)):
+                    line = line[len(str(path)) :].strip()
+                else:
+                    line = line.strip()
+                separator = line.find(":(")
+                if separator < 0:
+                    continue
+                principal = line[:separator].casefold()
+                ace = line[separator + 1 :]
+                if ace.startswith("(I)"):
+                    entries.append((principal, ace))
+            return entries
+
+        with mock.patch.object(packaging, "_WINDOWS", True):
+            with packaging._archive_temporary_directory(output) as temporary:
+                parent_aces = inherited_aces(output)
+                child_aces = inherited_aces(temporary)
+                self.assertTrue(parent_aces, "test parent exposes no inherited ACEs")
+                self.assertTrue(
+                    set(parent_aces) & set(child_aces),
+                    "temporary archive directory did not inherit a parent ACE",
+                )
+
+        self.assertFalse(temporary.exists())
 
     def test_failed_build_preserves_existing_archive(self) -> None:
         output = self.root / "dist"

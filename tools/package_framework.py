@@ -6,19 +6,25 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import secrets
 import shutil
 import stat
 import sys
 import tempfile
 import zipfile
+from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Iterator
 
 import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "package-manifest.yaml"
+_WINDOWS = os.name == "nt"
+_ARCHIVE_TEMP_PREFIX = ".development-framework-"
+_ARCHIVE_TEMP_SUFFIX = ".tmp"
+_TEMP_DIR_ATTEMPTS = 100
 EXPECTED_PACKAGE = {
     "name": "development-framework",
     "archive_root": ".",
@@ -250,6 +256,40 @@ def _validate_default_output_dir(root: Path, destination_dir: Path) -> None:
         raise PackageError("default dist output directory must resolve inside the repository") from exc
 
 
+@contextmanager
+def _archive_temporary_directory(destination_dir: Path) -> Iterator[Path]:
+    """Create a temporary archive directory that inherits the destination ACL on Windows."""
+    if not _WINDOWS:
+        with tempfile.TemporaryDirectory(
+            prefix=_ARCHIVE_TEMP_PREFIX,
+            suffix=_ARCHIVE_TEMP_SUFFIX,
+            dir=destination_dir,
+        ) as temporary:
+            yield Path(temporary)
+        return
+
+    temporary = None
+    for _ in range(_TEMP_DIR_ATTEMPTS):
+        candidate = destination_dir / (
+            f"{_ARCHIVE_TEMP_PREFIX}{secrets.token_hex(8)}{_ARCHIVE_TEMP_SUFFIX}"
+        )
+        try:
+            os.mkdir(candidate)
+        except FileExistsError:
+            continue
+        temporary = candidate
+        break
+    if temporary is None:
+        raise FileExistsError(
+            f"could not create a unique archive temporary directory in {destination_dir}"
+        )
+
+    try:
+        yield temporary
+    finally:
+        shutil.rmtree(temporary)
+
+
 def _version_hint(root: Path) -> str | None:
     try:
         version = (root / "VERSION").read_text(encoding="utf-8").strip()
@@ -285,9 +325,7 @@ def build(root: Path = ROOT, manifest_path: Path | None = None, output_dir: Path
                 target = stage.joinpath(*PurePosixPath(entry["destination"]).parts)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
-            with tempfile.TemporaryDirectory(
-                prefix=".development-framework-", suffix=".tmp", dir=destination_dir
-            ) as archive_temporary_dir:
+            with _archive_temporary_directory(destination_dir) as archive_temporary_dir:
                 temporary_archive = Path(archive_temporary_dir) / archive.name
                 with zipfile.ZipFile(
                     temporary_archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
