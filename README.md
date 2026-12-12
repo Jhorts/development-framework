@@ -2,7 +2,7 @@
 
 Development Framework is a reusable set of conventions, templates, and guidance for documenting software projects throughout their lifecycle. This repository is the framework project and also uses the framework in its own `docs/` directory. The framework is language-, architecture-, tooling-, and platform-neutral; adopters can choose the practices that fit their project.
 
-Development Framework is an actively maintained, project-neutral framework for organizing project documentation, standards, templates, and guidance. Version 0.2.1 is prepared for its initial public release and has not yet been published. The repository is licensed under the MIT License; see [LICENSE](LICENSE).
+Development Framework is an actively maintained, project-neutral framework for organizing project documentation, standards, templates, and guidance. Version 0.2.0 was the published initial public release. Version 0.2.1 adds a Windows ACL inheritance correction for generated package archives. The repository is licensed under the MIT License; see [LICENSE](LICENSE).
 
 ## Start here
 
