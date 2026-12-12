@@ -7,6 +7,7 @@ Notable changes to Development Framework are recorded here. Dates use `YYYY-MM-D
 ## [0.2.1] - 2026-12-11
 
 - Fixed Windows archive temporary directories to inherit the destination directory's ACL so generated ZIPs remain accessible according to destination permissions.
+- Created Windows archive temporary directories with the destination directory's inherited ACL so generated ZIPs remain accessible according to destination permissions.
 
 ## [0.2.0] - 2026-12-11
 
