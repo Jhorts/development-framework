@@ -13,7 +13,7 @@ related: []
 
 ## Summary
 
-Version 0.2.1 is prepared as Development Framework's initial public release and has not yet been published. It corrects Windows ACL inheritance for generated package archives.
+Version 0.2.1 follows the published 0.2.0 initial public release. It corrects Windows ACL inheritance for generated package archives.
 
 ## Added, changed, and fixed
 
