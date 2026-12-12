@@ -4,4 +4,13 @@ Notable changes to Development Framework are recorded here. Dates use `YYYY-MM-D
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+- Reorganized and consolidated project documentation into a three-layer architecture, with five architecture decision records and project-neutral templates and guidance.
+- Added an explicit package manifest and Python package builder, including manifest validation, source and destination checks, collision detection, and verified ZIP generation.
+- Added adoption and integration guidance, automated packaging unit tests, and GitHub Actions repository validation.
+- Excluded Python bytecode from the repository and cleaned up tracked generated files.
+
+## [0.1.0] - 2026-12-04
+
 - Initial framework foundation prepared for owner review.

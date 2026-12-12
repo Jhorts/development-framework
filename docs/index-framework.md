@@ -21,6 +21,7 @@ This index navigates durable documentation for the framework project. Rolling wo
 - [Documentation instructions](AGENTS.md) — local rules for work under `docs/`.
 - [Root contributor instructions](../AGENTS.md) and [framework maintenance guide](../MAINTAINING.md) — repository-wide contribution context and source/copy maintenance.
 - [Changelog](../CHANGELOG.md) — notable framework changes.
+- [Release notes for version 0.2.0](release-notes/release-notes-0.2.0-framework.md) — summary of the release prepared for initial public release, not yet published.
 
 ## Architecture decisions
 

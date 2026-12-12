@@ -8,3 +8,7 @@ Start with:
 - [Documentation Index](index.md) — Find maintained documentation and navigate the available collections.
 
 Refer to [the documentation instructions](AGENTS.md) for conventions governing this directory.
+
+## Upstream Project
+
+This documentation framework is maintained as part of [Development Framework](https://github.com/Jhorts/development-framework). Visit the upstream repository for project information, documentation, updates, and future releases.

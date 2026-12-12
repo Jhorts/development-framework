@@ -53,4 +53,4 @@ Documentation states intended needs and validated project knowledge; implementat
 
 ## Maturity and limitations
 
-The repository is at development version [0.1.0](VERSION-FRAMEWORK), not a published release. The conventions, canonical sources, installed examples, declarative manifest, and manifest validation and packaging workflow exist. Formal schemas, installed-copy synchronization, and general link validation do not. Schema work is described as a future possibility in [`schemas/README.md`](../schemas/README.md). The framework does not require a specific issue tracker, programming language, platform, or methodology.
+Version [0.2.0](VERSION-FRAMEWORK) is prepared for the framework's initial public release and has not yet been published. The conventions, canonical sources, installed examples, declarative manifest, and manifest validation and packaging workflow exist. Formal schemas, installed-copy synchronization, and general link validation do not. Schema work is described as a future possibility in [`schemas/README.md`](../schemas/README.md). The framework does not require a specific issue tracker, programming language, platform, or methodology.
