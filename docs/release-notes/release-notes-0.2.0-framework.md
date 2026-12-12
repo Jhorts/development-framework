@@ -18,7 +18,7 @@ related:
 
 ## Summary
 
-Version 0.2.0 establishes Development Framework as a project-neutral documentation framework with a curated, validated adopter package. It is prepared for its initial public release and has not yet been published.
+Version 0.2.0 established Development Framework as a project-neutral documentation framework with a curated, validated adopter package. It was published as the framework's initial public release.
 
 ## Added, changed, and fixed
 
