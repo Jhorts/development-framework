@@ -4,7 +4,7 @@ type: project-index
 title: Development Framework project documentation
 status: active
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-11"
 tags: []
 related: []
 ---
@@ -21,7 +21,8 @@ This index navigates durable documentation for the framework project. Rolling wo
 - [Documentation instructions](AGENTS.md) — local rules for work under `docs/`.
 - [Root contributor instructions](../AGENTS.md) and [framework maintenance guide](../MAINTAINING.md) — repository-wide contribution context and source/copy maintenance.
 - [Changelog](../CHANGELOG.md) — notable framework changes.
-- [Release notes for version 0.2.0](release-notes/release-notes-0.2.0-framework.md) — summary of the release prepared for initial public release, not yet published.
+- [Release notes for version 0.2.1](release-notes/release-notes-0.2.1-framework.md) — summary of the release prepared for initial public release, not yet published.
+- [Release notes for version 0.2.0](release-notes/release-notes-0.2.0-framework.md) — historical notes for the unpublished 0.2.0 baseline.
 
 ## Architecture decisions
 

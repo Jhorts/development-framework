@@ -4,7 +4,7 @@ type: project-overview
 title: Development Framework project overview
 status: active
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-11"
 tags: []
 related:
   - framework-project-requirements
@@ -53,4 +53,4 @@ Documentation states intended needs and validated project knowledge; implementat
 
 ## Maturity and limitations
 
-Version [0.2.0](VERSION-FRAMEWORK) is prepared for the framework's initial public release and has not yet been published. The conventions, canonical sources, installed examples, declarative manifest, and manifest validation and packaging workflow exist. Formal schemas, installed-copy synchronization, and general link validation do not. Schema work is described as a future possibility in [`schemas/README.md`](../schemas/README.md). The framework does not require a specific issue tracker, programming language, platform, or methodology.
+Version [0.2.1](VERSION-FRAMEWORK) is prepared for the framework's initial public release and has not yet been published. The conventions, canonical sources, installed examples, declarative manifest, and manifest validation and packaging workflow exist. Formal schemas, installed-copy synchronization, and general link validation do not. Schema work is described as a future possibility in [`schemas/README.md`](../schemas/README.md). The framework does not require a specific issue tracker, programming language, platform, or methodology.
