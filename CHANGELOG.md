@@ -4,6 +4,8 @@ Notable changes to Development Framework are recorded here. Dates use `YYYY-MM-D
 
 ## [Unreleased]
 
+- Created Windows archive temporary directories with the destination directory's inherited ACL so generated ZIPs remain accessible according to destination permissions.
+
 ## [0.2.0] - 2026-12-11
 
 - Reorganized and consolidated project documentation into a three-layer architecture, with five architecture decision records and project-neutral templates and guidance.
